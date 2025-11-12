@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  moe-restoration:
+    build: .
+    container_name: damage_aware_restoration
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    volumes:
+      - ./data:/workspace/data
+      - ./checkpoints:/workspace/checkpoints
+      - ./logs:/workspace/logs
+      - ./outputs:/workspace/outputs
+    ports:
+      - "7860:7860"
+    command: python app.py
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+

@@ -1,0 +1,34 @@
+# Core deep learning
+torch>=2.0.0
+torchvision>=0.15.0
+timm>=0.9.0
+
+# Image processing
+opencv-python>=4.8.0
+Pillow>=10.0.0
+albumentations>=1.3.0
+scikit-image>=0.21.0
+
+# Depth estimation
+huggingface-hub>=0.16.0
+
+# Data handling
+numpy>=1.24.0
+h5py>=3.9.0
+kaggle>=1.5.16
+
+# Metrics and visualization
+lpips>=0.1.4
+pytorch-msssim>=1.0.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+wandb>=0.15.0
+
+# Demo and deployment
+gradio>=4.0.0
+tqdm>=4.65.0
+
+# Utilities
+pyyaml>=6.0
+python-dotenv>=1.0.0
+

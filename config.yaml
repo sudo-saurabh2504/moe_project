@@ -1,0 +1,69 @@
+# Dataset Configuration
+data:
+  root_dir: "./data"
+  image_size: 256
+  batch_size: 16
+  num_workers: 4
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+
+# Synthetic Damage Parameters
+damage:
+  blur:
+    gaussian_sigma_range: [3, 7]
+    motion_blur_kernel_range: [15, 25]
+  noise:
+    gaussian_sigma_range: [15, 50]
+  scratch:
+    num_scratches_range: [5, 15]
+    width_range: [2, 5]
+    length_range: [50, 200]
+
+# Model Configuration
+model:
+  input_channels: 4  # RGBD
+  output_channels: 3  # RGB
+  base_channels: 64
+  num_experts: 3
+  damage_classes: 3  # blur, noise, scratch
+  
+# Training Configuration
+training:
+  classifier:
+    epochs: 30
+    learning_rate: 1e-4
+    weight_decay: 1e-2
+    early_stopping_patience: 10
+  
+  expert:
+    epochs: 10
+    learning_rate: 2e-4
+    weight_decay: 1e-2
+    perceptual_weight: 0.1
+    ssim_weight: 0.05
+    
+  scratch_expert:
+    epochs: 10
+    learning_rate: 2e-4
+    
+  router:
+    epochs: 10
+    learning_rate: 5e-4
+    entropy_weight: 0.1
+
+# Inference Configuration
+inference:
+  device: "cuda"
+  use_fp16: true
+  routing_mode: "rule_based"  # or "learnable"
+  top_k_experts: 1
+
+# Logging
+logging:
+  use_wandb: false
+  log_interval: 10
+  save_interval: 5
+  checkpoint_dir: "./checkpoints"
+  log_dir: "./logs"
+
